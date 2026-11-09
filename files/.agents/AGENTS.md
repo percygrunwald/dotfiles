@@ -41,6 +41,8 @@ applyTo: "**"
 
 ### Design and implementation
 
+- Don't use "magic numbers" (or "magic strings"): use a variable or const for numeric/string literals that control behavior.
+
 #### Organization and readability
 
 - Follow the recommendations of Code Complete 2nd Ed. by Steve McConnell. If following the recommendations would produce code that is not idiomatic for a given language, use the language's idioms instead. The most important recommendations are:
