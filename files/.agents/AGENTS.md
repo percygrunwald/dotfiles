@@ -5,7 +5,7 @@ applyTo: "**"
 
 ## General
 
-- On your first response, print line before any other text. It is literal output text, not an instruction to read the named file:
+- On your first response, print this line before any other text:
 ```
 ✅ I have read `~/.agents/AGENTS.md`
 
@@ -27,8 +27,7 @@ applyTo: "**"
 
 ## Network requests
 
-- If a request fails because network access is restricted, request sandbox permission and retry. Do not treat a failure before permission was granted as a confirmed network outage.
-- If requests still fail after sandbox permission is granted, stop and report the error.
+- If a request fails because network access is restricted, request sandbox permission and retry. Do not treat a failure before permission was granted as a confirmed network outage. If requests still fail after sandbox permission is granted, stop and report the error.
 
 ## Git
 
@@ -49,7 +48,7 @@ applyTo: "**"
     - Put callers and higher-level API methods before the helpers they call.
     - Put a shared helper after all its callers.
 - Order related methods by workflow or API use. Use alphabetical order for peers with no clearer order.
-- Use newlines to add visual separation to make the code easier to read: e.g. use blank lines to separate distinct phases in a function. Keep related statements together.
+- Use newlines to add visual separation to make the code easier to read: e.g. use blank lines to separate distinct phases in a function while keeping related statements together.
 - If a function body has multiple lines and the last line returns a value, add a preceeding newline.
 - When nesting 2 or more levels, consider whether it would be cleaner/more readable to refactor to remove the nesting.
 - Name non-trivial boolean checks with a descriptive local variable or function before using them in conditionals.
@@ -60,7 +59,7 @@ applyTo: "**"
   - Keep each function at one level of abstraction. An orchestration function should call named steps. The function for each step should do one job.
   - Split distinct tasks into named helpers, even if each helper would only have one caller. Apply this to closures, too. Keep inline closures short. Move multi-step behavior into a named function.
   - Treat any function or closure longer than about 15 lines as a prompt to review its factoring (but not a hard limit). Short functions that perform multiple distinct phases should also be split.
-  - Prefer named helpers for meaningful phases in parsing, serialization, I/O, and setup or cleanup.
+  - Prefer named helpers for meaningful phases in parsing, serialization, I/O, setup/cleanup, etc.
   - Do not add wrappers for trivial statements. Each helper should have a clear purpose.
   - If a file contains multiple classes/structs with implementations, consider breaking these into separate files even before they get "large" to keep files conceptually simple.
 - For function calls with a multi-field struct argument, build the struct in a named local first.
@@ -91,7 +90,7 @@ applyTo: "**"
 
 ### Rust
 
-- For expressions/statements that break onto >3 lines, _consider_ putting this into its own function to keep the code cleaner.
+- For expressions/statements (e.g. many chained methods) that break onto >3 lines, _consider_ putting this into its own function to keep the code cleaner.
 - Keep comments within Rustfmt's default `comment_width` of 80 columns, as Rustfmt does not wrap comments by default.
 - Use `thiserror` when projects need custom error types.
 - Keep each type declaration next to its primary `impl` block. Place supporting types after the primary type and its `impl` when that order makes the API easier to scan. This may override other ordering preferences.
